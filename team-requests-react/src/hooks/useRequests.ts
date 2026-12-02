@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { fetchRequestItems } from "../services/requestsApi";
 import type { RequestItem } from "../types/requestItem";
 
@@ -24,15 +24,15 @@ export function useRequests() {
         loadData();
         return () => { controller.abort(); };
     }, [])
-    function toggleStatus(id: number) {
+    const toggleStatus = useCallback((id: number) => {
         setItems(prevItems => prevItems.map(item =>
             item.id === id ? { ...item, status: item.status === 'active' ? 'pending' : 'active' } : item
-        ));
-    }
-    function addRequest(newItem: RequestItem) {
+        ))
+    }, []);
+    const addRequest = useCallback((newItem: RequestItem) => {
         setItems(prevItems => [...prevItems, newItem])
         // if we want to add it on top we would use 
         // setItems(prevItems => [...prevItems, newItem])    
-    }
+    }, []);
     return { items, isLoading, error, toggleStatus, addRequest };
 }

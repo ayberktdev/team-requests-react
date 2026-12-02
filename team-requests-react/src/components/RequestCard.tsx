@@ -1,10 +1,11 @@
+import { memo } from "react";
 import type { RequestItem } from "../types/requestItem";
-
 interface RequestCardProps {
     item: RequestItem,
     onToggleStatus: (id: number) => void;
 }
-export function RequestCard({ item, onToggleStatus }: RequestCardProps) {
+export const RequestCard = memo(function RequestCard({ item, onToggleStatus }: RequestCardProps) {
+    console.log("Cart is rendered:", item.id);
     return (
         <li className="bg-blue-50 p-3 mb-1 flex items-center justify-between" >
             <div>
@@ -15,5 +16,4 @@ export function RequestCard({ item, onToggleStatus }: RequestCardProps) {
 
         </li >
     )
-
-}
+})
